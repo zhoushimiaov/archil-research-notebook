@@ -1,0 +1,13 @@
+# Core
+archil>=0.20
+pypdf>=4.0
+
+# Model clients — only the one you use needs to be installed.
+# The agent imports them lazily and falls back gracefully.
+anthropic>=0.40
+google-generativeai>=0.8
+openai>=1.0
+
+# Dev (sample PDF generation + tests)
+reportlab>=4.0
+pytest>=8.0
