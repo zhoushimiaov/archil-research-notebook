@@ -18,3 +18,4 @@ output/
 
 # Internal planning (contains account disk id, not for the public repo)
 DEMO_SCRIPT.md
+run_on_disk.py

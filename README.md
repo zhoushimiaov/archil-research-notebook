@@ -44,7 +44,7 @@ Delivery standard (the user's Wu Song 03 standard, applied here):
 |---|---|
 | **Disk** | The single source of truth. `inbox/` holds the raw briefs; `notebook/` holds the generated notebook + index + audit log. The same disk is readable by humans from the console and by the agent from code. A `research-notebook` disk was created live on 2026-12-12. |
 | **API key** (`ARCHIL_API_KEY`) | Authenticates to the Archil control-plane API. Verified live 2026-12-12: list disks (HTTP 200) and create disk (HTTP 201) via the REST API. Scoped to one account + one region. |
-| **Serverless exec** | Planned demo path: `POST /api/disks/{id}/exec` runs the agent in a microVM with the disk mounted at `/mnt/archil`, writing `notebook/` back to the same disk. Helper ready; first exec run still pending — not yet verified. |
+| **Serverless exec** | The demo path, **verified live 2026-12-12**: `POST /api/disks/{id}/exec` ran the agent in a microVM with the disk mounted at `/mnt/archil` (repo cloned onto the disk, briefs in `inbox/`), and `notebook/` was written back to the same disk — 3 sources, offline extraction, brief-03's missing area/deadline flagged 待检测. |
 | **Sandbox** | Optional `--exec-mode sandbox` in the SDK client code. **Implemented, not verified live.** |
 | **Object API (SDK)** | `--mode archil` reads/writes disk objects through the Python SDK. **Implemented against SDK 0.27.0, not yet verified live.** |
 | **Credits** | The $100 HOLIDAYHACK credits pay for disk storage and sandbox / exec compute. They last a month from claim (per the official FAQ — the redeem page's “Never expires” conflicts with the FAQ; treat as one month). |
@@ -151,8 +151,10 @@ repo — **not** the user's real competition files:
 
 1. `brief-01-riverside-pavilion.md` — a riverside pavilion
    competition with site, area, program and a deadline.
-2. `brief-02-hillside-library.pdf` — a hillside library brief
-   (PDF, generated from the `.md` twin in `samples/src/`).
+2. `brief-02-hillside-library.pdf` — a hillside library brief (PDF).
+   The binary is not committed; generate it once with
+   `python samples/make_sample_pdf.py` (needs reportlab). The Chinese
+   twin of the same brief is in `samples/src/`.
 3. `brief-03-market-hall.md` — a market hall brief that is
    deliberately missing its site area and submission deadline, to
    demonstrate 待检测.
