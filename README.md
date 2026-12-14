@@ -58,6 +58,9 @@ pipeline end-to-end without spending credits.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
+# Generate the brief-02 sample PDF once (the binary is not committed)
+.venv/bin/python samples/make_sample_pdf.py
+
 # Ingest the bundled samples and write a notebook to ./output/
 .venv/bin/python main.py --mode local \
   --inbox samples/inbox --out output
@@ -122,8 +125,11 @@ but untested live; the demo does not depend on them.
 - Serverless exec (demo path) — `POST /api/disks/{id}/exec` runs the
   agent inside a microVM with the disk mounted at `/mnt/archil`;
   inside the VM it runs in local mode against disk paths, so
-  `notebook/` lands on the same disk. Control-plane auth verified
-  live 2026-12-12 (list + create disk); **first exec run pending**.
+  `notebook/` lands on the same disk. **Verified live 2026-12-12:**
+  the agent ran in the microVM with this repo cloned onto the disk
+  and the three sample briefs in `inbox/`, and `notebook/` was
+  written back to the same disk (3 sources, facts cited, brief-03's
+  missing area/deadline flagged 待检测, audit log included).
 - `archil --exec-mode sandbox` — the ingest itself runs inside an
   Archil sandbox (`research-notebook-agent`). The repo must be
   present in the sandbox (mount the disk or sync the code in first).
@@ -189,8 +195,8 @@ BUILD_REPORT.md              # what works, what's missing, next steps
       verified live 2026-12-12; `research-notebook` disk created
 - [x] Agent pipeline verified offline on 3 fictional briefs
       (offline extractor is the submission configuration)
-- [ ] Agent run on the Archil disk via serverless exec — helper
-      ready, first exec run pending approval
-- [ ] Public GitHub repo with README — materials ready, publish pending
-- [ ] Public YouTube demo video — script ready, record after exec run
+- [x] Agent run on the Archil disk via serverless exec — verified
+      live 2026-12-12, `notebook/` written back to the disk
+- [x] Public GitHub repo with README — this repo
+- [ ] Public YouTube demo video — 90-second demo recorded, upload pending
 - [ ] X post linking repo + video, tagging `@archildata` + `#ArchilHolidayHack` — draft ready (that post is the entry; deadline Dec 15, 15:59 Beijing)
